@@ -1,0 +1,80 @@
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 4rem;
+  color: #cccccc;
+  text-shadow: 0 0 15px #cccccc33, 0 0 30px #cccccc22;
+  animation: glowPulse 2s infinite alternate;
+  margin-bottom: 20px;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: #aaa;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeSlide 1s forwards;
+  animation-delay: 0.5s;
+}
+
+.hero-btn {
+  padding: 16px 32px;
+  background: #cccccc;
+  border: none;
+  border-radius: 12px;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s ease, box-shadow 0.5s ease-in-out;
+  box-shadow: 0 0 10px #cccccc33;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #cccccc55, 0 0 40px #cccccc33 inset;
+  animation: pulse 1.5s infinite alternate;
+}
+
+.hero-btn::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.3);
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.6s, opacity 1s;
+}
+
+.hero-btn:active::after {
+  transform: scale(3);
+  opacity: 1;
+  transition: 0s;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px #cccccc44, 0 0 20px #cccccc22; }
+  to { text-shadow: 0 0 20px #cccccc88, 0 0 40px #cccccc44; }
+}
+
+@keyframes fadeSlide {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 25px #cccccc55; }
+  to { box-shadow: 0 0 35px #ccccccaa; }
+}
